@@ -1,41 +1,70 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
-# dependencies
+# ------------------------------
+# Dependencies
+# ------------------------------
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# Expo
+# ------------------------------
+# Expo / React Native
+# ------------------------------
 .expo/
 dist/
 web-build/
+.expo-shared/
+metro-health-check*
+*.tsbuildinfo
+
+# Local Expo env typing (optional; keep ignored if you regenerate it)
 expo-env.d.ts
 
-# Native
-.kotlin/
-*.orig.*
+# Generated native projects (managed workflow)
+ios/
+android/
+
+# ------------------------------
+# OS / Editor / IDE
+# ------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vs/
+.vscode/
+
+# ------------------------------
+# Secrets / Local env
+# ------------------------------
+.env
+.env.*
+!.env.example
+
+# ------------------------------
+# Native signing / keys / provisioning
+# ------------------------------
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
 *.mobileprovision
-
-# Metro
-.metro-health-check*
-
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
-
-# macOS
-.DS_Store
 *.pem
 
-# local env files
-.env*.local
+# ------------------------------
+# Amplify (Gen 2)
+# ------------------------------
+# If you have any local Amplify state folder, keep it out
+.amplify/
 
-# typescript
-*.tsbuildinfo
+# IMPORTANT: We DO want this committed so EAS can bundle the app.
+# Keep amplify_outputs.json tracked.
+# (No ignore rule for amplify_outputs.json on purpose.)
 
-# generated native folders
-/ios
-/android
+# If you ever generate other outputs variants, ignore them explicitly:
+# amplify_outputs.*.json
+
+# ------------------------------
+# Misc
+# ------------------------------
+*.orig
